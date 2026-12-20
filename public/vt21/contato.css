@@ -1,0 +1,12 @@
+.contact{width:var(--largura);margin:var(--margem) auto;display:grid;grid-template-columns:39% 1fr;gap:10%}
+.contact h1{font-size:clamp(54px,7vw,94px);margin:22px 0 26px}
+.contact div p{max-width:35ch;font-size:17px;color:#444}
+.contact svg{width:90%;margin-top:32px}
+.contact label{display:block;font-size:14px;font-weight:600;margin-bottom:24px}
+.contact input:not([hidden]),.contact select,.contact textarea{display:block;padding:11px 0;border:none;border-radius:0;border-bottom:1px solid #999;background:transparent;color:inherit;width:100%;font:400 16px/1.5 Arial;margin-top:4px}
+.contact textarea{resize:vertical}
+.contact button{border:0;font-family:inherit;min-height:48px;padding-inline:26px}
+.contact button:disabled{opacity:.65}
+.contact form p{font-size:14px;color:#494949}
+.contact [role=status]:empty{margin:0}
+@media(max-width:760px){.contact{display:block;margin-block:38px}.contact svg{display:none}.contact h1{margin-block:15px}.contact form{margin-top:36px}.contact button{width:100%;justify-content:center}}
