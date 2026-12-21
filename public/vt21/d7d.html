@@ -36,52 +36,58 @@ i.vtarrow.a0{transform:rotate(0deg)}i.vtarrow.a-45{transform:rotate(-45deg)}i.vt
 .d7 .price{font:42px var(--serif);display:block;margin-top:10px}
 .d7 .offer a:focus-visible{outline-color:white}
 @media(max-width:760px){.d7 section{grid-template-columns:100%;gap:26px;padding:40px 0}.d7 figure{width:min(100%,410px);margin:auto}.d7 svg{height:clamp(225px,65vw,290px)}.d7 h1{font-size:clamp(39px,10.6vw,56px)}.d7 p{font-size:16px}.d7 h2{margin-bottom:12px}}
-</style></head><body><header id="topo" class="mast"><a class="brand" href="index.html">VITOR TYSO</a><a class="extra" href="index.html#movimento">Movimento</a><details><summary>Cursos</summary><nav><a href="desplugue.html">Desplugue<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="d7d.html">Desafio 7 Dias<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="essencial.html">De volta ao essencial<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="empresas.html">Atenção nas Empresas<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="mentoria.html">Mentoria<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></nav></details><a class="extra" href="index.html#caminhos">Filosofia</a><a class="extra" href="index.html#sobre">Sobre</a><a class="pill" href="diagnostico.html">Teste <span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></header><main class="d7">
+</style><style>.d7 figure svg text{fill:white;stroke:none;font:600 10px Arial;letter-spacing:1.2px}.d7 figure{background:#090909}.d7 figcaption{z-index:1}@media(max-width:760px){.d7 figure svg{height:auto;aspect-ratio:1}}</style></head><body><header id="topo" class="mast"><a class="brand" href="index.html">VITOR TYSO</a><a class="extra" href="index.html#movimento">Movimento</a><details><summary>Cursos</summary><nav><a href="desplugue.html">Desplugue<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="d7d.html">Desafio 7 Dias<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="essencial.html">De volta ao essencial<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="empresas.html">Atenção nas Empresas<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="mentoria.html">Mentoria<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></nav></details><a class="extra" href="index.html#caminhos">Filosofia</a><a class="extra" href="index.html#sobre">Sobre</a><a class="pill" href="diagnostico.html">Teste <span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></header><main class="d7">
 <section><div><small>Desafio 7 Dias · Vitor Tyso</small>
 <h1>Volte a assumir o controle da <em>sua vida.</em></h1>
 <p>No Desplugue, você começou algo que vinha adiando. Durante sete dias, vamos proteger o tempo e a atenção que essa escolha merece.</p>
 <a class="pill" href="#turma">Conhecer a turma <i class="vtarrow a90" aria-hidden="true"></i></a></div>
 <figure aria-hidden="true"><figcaption><span>VT &nbsp; / &nbsp; 02</span><span>D7D</span></figcaption>
-<svg viewBox="0 0 420 420" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-linecap="round">
-<defs><radialGradient id="d7light"><stop stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>
-<g id="d7strings" stroke-width=".8" opacity=".74"></g>
-<path id="d7life" stroke-width="2.6" d="M-5 248 Q90 155 163 235 T315 205 Q360 165 430 180"/>
-<circle id="d7glow" r="24" fill="url(#d7light)" stroke="none" cx="315" cy="205"/>
-<circle id="d7tip" r="5" fill="white" cx="315" cy="205"/>
+<svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" fill="none" stroke="white">
+<g id="clock" opacity=".7"><path stroke-width=".65" d="M0 0V460"/><path stroke-width=".45" d="M206 10h8M206 30h8M206 50h8M206 70h8M206 90h8M206 110h8M206 130h8M206 150h8M206 170h8M206 190h8M206 210h8M206 230h8M206 250h8M206 270h8M206 290h8M206 310h8M206 330h8M206 350h8M206 370h8M206 390h8M206 410h8M206 430h8M206 450h8"/><circle r="2.7" fill="white"/><text x="14" y="4">TEMPO</text></g>
+<g id="pulls" stroke-width=".65"></g>
+<path id="trail" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="point"><circle r="17" opacity=".15"/><circle r="10" opacity=".6"/><circle r="5.5" fill="white"/><text x="0" y="-23" text-anchor="middle">VIDA</text></g>
 </svg><script>
 (()=>{
- const svg=document.currentScript.previousElementSibling, $=id=>svg.querySelector('#d7'+id);
- const strings=$('strings'),life=$('life'),tip=$('tip'),glow=$('glow');
- const anchors=[[38,-32,140,105,5.92],[74,455,122,325,6.26],[325,-32,277,87,6.58],[383,455,310,354,6.85]];
- const ribbons=anchors.map(()=>{const p=document.createElementNS(svg.namespaceURI,'path');strings.append(p);return p});
- const frames=[[0,-20,252],[1,83,216],[2,170,237],[2.55,196,221],[3.25,228,183],[3.75,186,230],[4.55,247,263],[5.03,190,215],[5.9,252,159],[6.25,223,204],[6.57,263,237],[6.85,248,209],[7.38,330,166],[8.65,453,144],[10,453,144]];
- const mix=(a,b,u)=>a+(b-a)*u,clamp=v=>Math.min(1,Math.max(0,v)),smooth=v=>clamp(v)**2*(3-2*clamp(v));
+ const svg=document.currentScript.previousElementSibling,find=id=>svg.querySelector('#'+id);
+ const clock=find('clock'),point=find('point'),trail=find('trail'),pulls=find('pulls');
+ const make=tag=>pulls.appendChild(document.createElementNS(svg.namespaceURI,tag));
+ const threads=Array.from({length:16},(_,i)=>({line:make('path'),dot:make('circle'),side:i%2?1:-1}));
+ const keys=[[0,173,450],[1.9,173,218],[2.8,275,267],[3.75,234,160],[4.9,133,242],[6,253,205],[6.45,286,230],[7.6,199,143],[8.3,143,206],[9.35,240,165],[9.85,265,194],[10.85,181,138],[11.45,161,174],[12.1,245,159],[12.7,197,133],[13.25,229,112],[13.75,185,89],[14.2,198,69],[15.15,166,-35],[17.5,166,-330]];
+ const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,u)=>a+(b-a)*u;
+ function pos(t){
+  let i=1;while(keys[i][0]<t)i++;
+  const a=keys[i-1],b=keys[i],p=keys[i-2]||a,q=keys[i+1]||b,u=(t-a[0])/(b[0]-a[0]),v=1-u;
+  return [1,2].map(j=>mix(a[j],b[j],smooth(u))+(.19+(a[0]>=14.2?.25:0))*u*v*(v*(b[j]-p[j])-u*(q[j]-a[j])));
+ }
+ const coords=Array.from({length:701},(_,i)=>pos(i/40).map(x=>x.toFixed(1)).join(' '));
  function draw(t){
-  let k=1;while(frames[k][0]<t)k++;
-  const a=frames[k-1],b=frames[k],u=(t-a[0])/(b[0]-a[0]),ease=t<2||t>7.38?u:smooth(u);
-  const x=mix(a[1],b[1],ease),y=mix(a[2],b[2],ease),strain=smooth((t-2.5)/.6)*(1-smooth((t-6.85)/.7));
-  const wave=Math.sin(t*3.4),amp=26+strain*22;
-  life.style.opacity=smooth(t/.6);
-  life.setAttribute('d','M-12 248 C'+Math.min(45,x*.3)+' '+(248+amp*wave)+' '+(x*.55)+' '+(y-78-amp*wave)+' '+x+' '+y);
-  for(const p of [tip,glow]){p.setAttribute('cx',x);p.setAttribute('cy',y)}
-  glow.setAttribute('r',22+strain*(8+6*Math.sin(11*t))+30*Math.exp(-((t-6.98)**2)/.035));
-  svg.style.opacity=1-smooth((t-9)/.95);
-  anchors.forEach(([ax,ay,rx,ry,release],i)=>{
-   const sign=ay<0?-1:1,grip=smooth((t-1.36-i*.16)/.7),r=clamp((t-release)/.82);
-   const pull=1-(1-r)**4,tx=mix(mix(rx,x,grip),rx,pull),ty=mix(mix(ry,y,grip),ay+sign*50,pull);
-   const bow=(1-strain)*42+Math.cos(3*t+i)*10+Math.sin(r*6.28)*70;
-   let path='';
-   for(let j=-6;j<=6;j++){
-    const fan=j*(1-strain*.75);
-    path+='M'+(ax+j*11)+' '+ay+' C'+(ax+fan*14+sign*bow)+' '+mix(ay,ty,.46)+' '+(tx-fan*8-sign*bow)+' '+mix(ay,ty,.64)+' '+(tx+fan*(1-grip)*3)+' '+(ty+sign*(1-grip)*j*j*.54);
-   }
-   ribbons[i].setAttribute('d',path);ribbons[i].style.opacity=.85*smooth(t/.85);
+  const [x,y]=pos(t),scroll=72*smooth((t-2)/10)+Math.max(0,120-y)*smooth((t-12.7)/2.2);
+  const cy=y+scroll,ty=306-211*smooth(t/10);
+  clock.setAttribute('transform','translate(210 '+ty+')');
+  clock.firstElementChild.setAttribute('d','M0 0V460');
+  clock.children[1].setAttribute('transform','translate(-210 0)');
+  point.setAttribute('transform','translate('+x+' '+cy+')');
+  trail.setAttribute('d','M'+coords.slice(0,1+Math.floor(t*40)).join(' L')+' L'+x+' '+y);
+  trail.setAttribute('transform','translate(0 '+scroll+')');
+  svg.style.opacity=1-smooth((t-16.5)/1);
+  threads.forEach(({line,dot,side},i)=>{
+   const grip=smooth((t-1-i*.48)/1.1),release=clamp((t-11.8-i*.11)/1.16),r=1-(1-release)**3;
+   const edge=210+side*232,ey=218+((i*5)%8-3.5)*36+17*Math.sin(t+i);
+   const ax=mix(x,edge,r),ay=mix(cy,ey+scroll*.65,r),wiggle=30*Math.sin(t*1.7+i*3);
+   const opacity=grip*(1-release);
+   line.setAttribute('d','M'+edge+' '+ey+' C'+(edge-side*104)+' '+(ey+wiggle)+' '+(ax+side*75)+' '+(ay+wiggle)+' '+ax+' '+ay);
+   line.style.opacity=opacity*(.23+.08*(i%4));
+   const u=(t*.24+i*.37)%1,v=1-u;
+   dot.setAttribute('cx',mix(edge,ax,smooth(u))+3*u*v*side*(75*u-104*v));
+   dot.setAttribute('cy',mix(ey,ay,smooth(u))+3*u*v*wiggle);
+   dot.setAttribute('r',1.2);dot.style.opacity=opacity*.7;
   });
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let active=false,id=0,elapsed=0,last=0;
- function tick(now){if(last)elapsed+=(now-last);last=now;draw(elapsed%10000/1000);id=requestAnimationFrame(tick)}
- function sync(){cancelAnimationFrame(id);last=0;if(reduce.matches){draw(5.9);return}if(active&&!document.hidden)id=requestAnimationFrame(tick)}
+ function tick(now){if(last)elapsed+=(now-last);last=now;draw(elapsed%17500/1000);id=requestAnimationFrame(tick)}
+ function sync(){cancelAnimationFrame(id);last=0;if(reduce.matches){draw(14.4);return}if(active&&!document.hidden)id=requestAnimationFrame(tick)}
  document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(svg);
  else{active=true;sync()}
