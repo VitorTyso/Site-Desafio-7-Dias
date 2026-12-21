@@ -22,8 +22,8 @@ function changePhone(){
  toggle.setAttribute('aria-checked',String(!calm));
  toggle.querySelector('b').textContent=calm?'OFF':'ON';
  byId('command').textContent=calm?'Restaurar tela':'Desplugue';
- demo.classList.toggle('calm',calm);
- byId('reflection').textContent=calm?'A hora continua ali. O resto ficou em silêncio. E se você pudesse fazer o mesmo com a sua mente?':question;
+ demo.classList.toggle('calm',calm);demo.querySelector('.story small').textContent=calm?'Uma pausa':'Experimente';
+ byId('reflection').textContent=calm?'Fique aqui por alguns segundos. Agora, com calma, a que você quer dedicar sua atenção?':question;
 }
 toggle.onclick=changePhone;
 byId('phone').onclick=changePhone;
@@ -61,3 +61,4 @@ if ('IntersectionObserver' in window && window.matchMedia?.('(prefers-reduced-mo
   if (block.getBoundingClientRect().top >= window.innerHeight) entrance.observe(block);
  }
 }
+
