@@ -1,15 +1,111 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="O novo luxo é ficar offline. Descubra seu padrão de distração digital e conheça o Desafio da Atenção, por Vitor Tyso."><title>Diagnóstico | Vitor Tyso</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="movimento.css"><link rel="stylesheet" href="edicao.css"><link rel="stylesheet" href="offline.css"><style>footer.vt-end{box-sizing:border-box;width:88%;max-width:1280px;margin:0 auto;height:auto;padding:32px 0;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;border-top:1px solid #aaa6;font:14px/1.5 Arial,sans-serif;text-align:left;letter-spacing:0;text-transform:none}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="O novo luxo é ficar offline. Descubra seu padrão de distração digital e conheça o Desafio da Atenção, por Vitor Tyso."><title>Teste de Distração Digital | Vitor Tyso</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="movimento.css"><link rel="stylesheet" href="edicao.css"><link rel="stylesheet" href="offline.css"><style>footer.vt-end{box-sizing:border-box;width:88%;max-width:1280px;margin:0 auto;height:auto;padding:32px 0;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;border-top:1px solid #aaa6;font:14px/1.5 Arial,sans-serif;text-align:left;letter-spacing:0;text-transform:none}
 .vt-end .sign{margin-right:auto;display:grid;gap:7px}.vt-end .sign a{font:600 23px Georgia;letter-spacing:-1px}.vt-end span{font-size:13px;font-variant-numeric:tabular-nums}.vt-end a{color:inherit;text-decoration:none}.vt-end a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){footer.vt-end{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:24px 0 36px}.vt-end .sign{grid-column:1/-1;margin-bottom:12px}.vt-end>a{padding:12px 0}.vt-end>a:nth-child(2){grid-column:2;grid-row:2}.vt-end>a:last-child{grid-column:2;grid-row:3}}
 </style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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"><style>
 i.vtarrow,.sequence li+li:before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.14em;background:currentColor;clip-path:polygon(5% 45%,73% 45%,42% 14%,49% 7%,92% 50%,49% 93%,42% 86%,73% 55%,5% 55%);pointer-events:none}
 i.vtarrow.a0{transform:rotate(0deg)}i.vtarrow.a-45{transform:rotate(-45deg)}i.vtarrow.a90{transform:rotate(90deg)}i.vtarrow.a-90{transform:rotate(-90deg)}i.vtarrow.a180{transform:rotate(180deg)}
 @media(max-width:760px){.sequence li+li:before{transform:rotate(90deg)}}
-</style></head><body class="diagnose"><header id="topo" class="mast"><a class="brand" href="index.html">VITOR TYSO</a><a class="extra" href="index.html#movimento">Movimento</a><details><summary>Cursos</summary><nav><a href="desplugue.html">Desplugue<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="d7d.html">Desafio 7 Dias<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="essencial.html">De volta ao essencial<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="empresas.html">Atenção nas Empresas<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="mentoria.html">Mentoria<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></nav></details><a class="extra" href="index.html#caminhos">Filosofia</a><a class="extra" href="index.html#sobre">Sobre</a><a class="pill" href="diagnostico.html">Diagnóstico <span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></header><main><section id="diagnostico" class="section shell"><div class="diagnostic-heading"><div><div class="eyebrow">Seu ponto de partida</div><h2>Antes de mudar,<br><strong>perceba.</strong></h2></div><div class="prose"><p>Oito perguntas para observar sua rotina e o espaço que as telas ocupam nela.</p><p class="small">Suas respostas ficam somente neste navegador. Nenhum cadastro é necessário para ver o resultado.</p></div></div>
-<div class="quiz" id="quiz" aria-label="Questionário de Distração Digital"><div class="quiz-top"><span class="eyebrow">Distração Digital</span><span id="step-label">Pronto para começar</span></div><div class="progress" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progress-fill"></div></div><div id="quiz-content"></div></div>
-<div class="iat-invite"><p>Já conhece o diagnóstico? <span>Você também pode acompanhar seu dia com o Índice de Atenção Tyso.</span></p><button class="text-button" id="iat-toggle" aria-expanded="false" aria-controls="iat-panel">Abrir IAT · 10 perguntas <i class="vtarrow a0" aria-hidden="true"></i></button></div><div id="iat-panel" hidden><div class="quiz" id="iat-quiz"><div class="quiz-top"><span class="eyebrow">Índice de Atenção Tyso</span><span id="iat-step"></span></div><div id="iat-content"></div></div></div>
+</style><style>
+#quiz{scroll-margin-top:16px}#quiz [hidden]{display:none!important}#quiz .quiz-body{max-width:780px}
+#quiz .quiz-controls{margin-top:18px}#quiz .option{padding:14px 16px;min-height:50px;border-radius:6px}#quiz .option:last-child{border-style:dashed}
+#quiz .small{font:13px/1.55 Arial;color:#565656;margin:16px 0}#quiz h3{line-height:1.14;font-size:clamp(25px,3vw,39px);text-wrap:balance}#quiz .idd-number{font:normal 74px/1 Georgia;letter-spacing:-4px}#quiz .idd-number small{font:18px Arial;color:#555;letter-spacing:0}
+.idd-row{display:grid;grid-template-columns:1fr auto;gap:10px;font:15px/1.35 Arial;margin:22px 0}.idd-row>div{grid-column:1/-1;background:#ddd;height:5px}.idd-row i{display:block;height:100%;background:#171717}
+#quiz summary{cursor:pointer;font-size:14px}#quiz details p{font-size:14px;line-height:1.6}#quiz h4{font:normal 27px Georgia;margin:34px 0 8px}#quiz .result-actions{margin:20px 0 28px}#quiz .result-actions button{margin-top:0}
+#quiz button:focus-visible{outline:2px solid #333;outline-offset:3px}
+@media(max-width:760px){#quiz{padding:19px 16px}#quiz .quiz-body{padding-top:16px}#quiz .options{grid-template-columns:1fr;gap:7px;margin-top:16px}#quiz .option{min-height:45px;padding:11px 13px}#quiz .quiz-top span:last-child{white-space:nowrap}#quiz .quiz-controls{margin-top:10px}}
+#quiz .fast{max-width:600px;margin:auto;padding:22px 0 0}
+.fixedPrompt{display:grid;margin:12px 0 10px}
+#quiz .fixedPrompt>*{grid-area:1/1;margin:0;align-self:center;font:normal clamp(21px,5.6vw,30px)/1.17 Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+.fixedPrompt>span{visibility:hidden;pointer-events:none;user-select:none}
+#quiz .fast .options{grid-template-columns:1fr;gap:9px;margin:0}
+#quiz .fast .option{border:1px solid #bdbdbd;border-radius:11px;min-height:54px;font:500 17px Arial;padding:12px 18px;touch-action:manipulation}
+#quiz .fast .option[aria-pressed=true]{background:#151515;color:white}
+#quiz .fast .quiz-controls{margin-top:6px}
+#quiz .fast .text-button{min-height:44px;font:14px Arial;letter-spacing:normal;text-transform:none}
+#quiz .fast .text-button[aria-pressed=true]{text-decoration:underline}
+@media(hover:hover){#quiz .fast .option:hover{border-color:#151515}}
+@media(max-width:500px){#quiz .fast{padding-top:14px}#quiz .quiz-top .eyebrow{max-width:75%}}
+#quiz .scaleVT{margin:26px 7px 16px}
+.railVT,.barVT{display:block;height:5px;background:#dededb;border-radius:6px;position:relative}
+.railVT:before,.barVT i{display:block;content:"";background:#171717;width:var(--pos);height:100%;border-radius:6px}
+.railVT:after{position:absolute;content:"";top:50%;left:var(--pos);transform:translate(-50%,-50%);width:14px;height:14px;background:#161616;border:2px solid white;box-shadow:0 0 0 1px #161616;border-radius:50%}
+.ticksVT{display:grid;grid-template-columns:repeat(3,1fr);font:14px/1.45 Arial;margin-top:14px}
+.ticksVT span:nth-child(2){text-align:center}.ticksVT span:last-child{text-align:right}
+#quiz .actionVT{background:#191919;color:white;padding:22px;border-radius:12px;margin:25px 0}
+#quiz .actionVT h4{color:#ccc;font:600 11px/1.5 Arial;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}#quiz .actionVT p{font:normal clamp(22px,3vw,30px)/1.25 Georgia,serif;color:#fff;margin:0}
+#quiz .dimensionVT{border-top:1px solid #ccc;padding:20px 0}
+#quiz .dimensionVT summary{display:block;list-style:none;padding:0}#quiz .dimensionVT summary::-webkit-details-marker{display:none}
+.lineVT{display:flex;justify-content:space-between;gap:12px;font:16px/1.25 Arial}.lineVT b{white-space:nowrap;font-size:14px}
+.barVT{margin:13px 0}.meaningVT,.moreVT{display:block;font:15px/1.5 Arial;margin-top:10px}.moreVT{font-size:13px;text-decoration:underline;text-underline-offset:4px}.moreVT:after{content:"  +"}details[open] .moreVT:after{content:"  −"}
+.answerVT{border-left:2px solid #bbb;padding-left:12px}
+</style><style>body.diagnose{background:#f8f8f6;color:#181818}
+#diagnostico.shell{max-width:1140px;padding-block:clamp(32px,5vw,68px) 0}
+.diagnostic-heading{grid-template-columns:1.35fr 1fr;gap:6%;align-items:end;margin-bottom:34px}
+.diagnostic-heading h1{font:400 clamp(42px,5vw,70px)/.99 Georgia,serif;letter-spacing:-.053em;margin:17px 0 0}
+.diagnostic-heading h1 em{color:#62625f}
+.diagnostic-heading .prose p{font:17px/1.5 Arial;margin:0;text-wrap:pretty}
+.diagnostic-heading .prose p.small{font-size:13px;margin:12px 0 0}
+#quiz{max-width:none;background:#fff;border:1px solid #deded9;border-radius:19px;padding:clamp(20px,3.4vw,44px);box-shadow:0 10px 30px -24px #0002}
+#quiz .quiz-top{color:#555;letter-spacing:.035em;font-size:13px}
+#quiz .progress{margin-top:17px;background:#eaeae7}
+#quiz .quiz-body{min-height:0;margin-inline:auto;padding-bottom:0}
+#quiz .cover{max-width:none;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%}
+#quiz .cover h3{font:normal clamp(30px,3vw,44px)/1.08 Georgia;letter-spacing:-.04em;margin:0 0 16px}
+#quiz .cover p{color:#555;font:15px/1.6 Arial;margin:0}
+#quiz .engraving{width:100%;height:auto;display:block}
+#quiz button.button{border-radius:40px;padding:16px 24px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+#quiz .fast{max-width:580px}
+#quiz .fast .option{background:#f6f6f4;border:1px solid transparent;border-radius:12px;padding:15px 20px;color:#181818;transition:background .16s,color .16s}
+#quiz .fast .option[aria-pressed=true]{background:#171717;color:#fff}
+#quiz .fast .option:after{background:transparent;border-color:#898985}
+#quiz .fast .option[aria-pressed=true]:after{background:#fff;border-color:#fff}
+#quiz .fast .text-button{color:#595956;border:none;padding:0}
+#quiz .fast .text-button:hover{text-decoration:underline}
+#quiz .actionVT{padding:clamp(22px,4vw,38px);border-radius:14px;background:#191919}
+#quiz .actionVT h4{color:#ccc}
+#quiz .dimensionVT{border:0;margin:0 0 8px;background:#f6f6f4;border-radius:12px;padding:0}
+#quiz .dimensionVT[open]{padding-bottom:12px}
+#quiz .dimensionVT summary{padding:21px}
+#quiz .dimensionVT p{margin:0 21px 14px}
+#quiz .dimensionVT .barVT{height:3px;background:#deded9}
+#quiz .dimensionVT .moreVT{font-size:13px;text-decoration:none;color:#555}
+#quiz .dimensionVT .meaningVT{color:#42423f}
+#quiz .dimensionVT+details:not(.dimensionVT){padding:16px 0}
+#quiz .lineVT{font-size:17px;letter-spacing:-.018em}
+#quiz .lineVT b{font-size:15px;font-weight:500}
+#quiz .idd-number{font-size:clamp(64px,8vw,96px)}
+#quiz .result-actions{padding:20px 0 0;border-top:1px solid #ddd}
+#quiz .result-actions .button{margin:0}
+#quiz .result-actions+a{margin-top:8px}
+.diagnose main>p.shell{max-width:1140px;color:#646461;font:13px/1.6 Arial}
+.ia-note{font-size:13px;color:#555}
+@media(hover:hover){#quiz .fast .option:not([aria-pressed=true]):hover{background:#e9e9e6;border-color:#c6c6c3}}
+@media(max-width:760px){
+.diagnostic-heading{grid-template-columns:1fr;gap:18px;margin-bottom:24px}
+.diagnostic-heading .prose p{font-size:16px}
+#quiz .cover{grid-template-columns:1fr;gap:0;position:relative;padding-top:21px}
+#quiz .engraving{display:none}
+#quiz .quiz-top .eyebrow{letter-spacing:.06em;font-size:10px}
+#quiz .fast .option{padding:14px 16px}
+#quiz .fast .quiz-controls{margin-bottom:-8px}
+#quiz .dimensionVT summary{padding:17px}
+#quiz .cover .button{width:100%;margin-top:19px}
+#quiz .lineVT{font-size:15px}
+}
+#quiz .ticksVT{display:flex;justify-content:space-between;position:relative;min-height:44px;font-size:14px}
+#quiz .ticksVT span:nth-child(2),#quiz .ticksVT span:nth-child(3){position:absolute;left:33.333%;transform:translateX(-50%);text-align:center}
+#quiz .ticksVT span:nth-child(3){left:66.667%}
+@media(max-width:650px){
+#quiz .ticksVT{display:flex;flex-direction:column;gap:5px}
+#quiz .ticksVT span:nth-child(n){display:block;text-align:left}
+#quiz .ticksVT br{display:none} #quiz .ticksVT b{display:inline-block;width:36px}
+#quiz .fast .option{min-height:48px;padding:12px 16px}
+}
+</style></head><body class="diagnose"><header id="topo" class="mast"><a class="brand" href="index.html">VITOR TYSO</a><a class="extra" href="index.html#movimento">Movimento</a><details><summary>Cursos</summary><nav><a href="desplugue.html">Desplugue<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="d7d.html">Desafio 7 Dias<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="essencial.html">De volta ao essencial<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="empresas.html">Atenção nas Empresas<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a><a href="mentoria.html">Mentoria<span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></nav></details><a class="extra" href="index.html#caminhos">Filosofia</a><a class="extra" href="index.html#sobre">Sobre</a><a class="pill" href="diagnostico.html">Teste <span aria-hidden="true"><i class="vtarrow a-45" aria-hidden="true"></i></span></a></header><main><section id="diagnostico" class="section shell"><div class="diagnostic-heading"><div><div class="eyebrow">IDD · Autoavaliação</div><h1>Teste de<br><em>Distração Digital</em></h1></div><div class="prose"><p>15 perguntas para perceber quando o celular desvia sua atenção do que você escolheu fazer.</p><p class="small">Suas respostas ficam somente neste navegador. Nenhum cadastro é necessário para ver o resultado.</p></div></div>
+<div class="quiz" id="quiz" aria-label="Questionário de Distração Digital"><div class="quiz-top"><span class="eyebrow">Teste de distração digital</span><span id="step-label">Pronto para começar</span></div><div class="progress" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div id="progress-fill"></div></div><div id="quiz-content"></div></div>
+<div class="iat-invite"><p>Quer acompanhar sua atenção no dia a dia? <span>Use o Índice de Atenção Tyso para registrar como foi seu dia.</span></p><button class="text-button" id="iat-toggle" aria-expanded="false" aria-controls="iat-panel">Abrir IAT · 10 perguntas <i class="vtarrow a0" aria-hidden="true"></i></button></div><div id="iat-panel" hidden><div class="quiz" id="iat-quiz"><div class="quiz-top"><span class="eyebrow">Índice de Atenção Tyso</span><span id="iat-step"></span></div><div id="iat-content"></div></div></div>
 </section>
-<p class="shell">As projeções são estimativas para reflexão pessoal. Este questionário não é uma avaliação clínica.</p></main><script type="module" src="app.js"></script><footer class="vt-end"><div class="sign"><a href="index.html">Vitor Tyso</a><span>CNPJ 39.368.407/0001-01</span></div><a href="contato.html">Contato</a><a href="termos.html">Termos de serviço</a><a href="politica-de-privacidade.html">Política de privacidade</a><a href="#topo">Início <i class="vtarrow a-90" aria-hidden="true"></i></a></footer>
+<p class="shell">O IDD é uma ferramenta autoral de auto-observação, sem validação psicométrica ou finalidade clínica.</p></main><script type="module" src="app.js"></script><footer class="vt-end"><div class="sign"><a href="index.html">Vitor Tyso</a><span>CNPJ 39.368.407/0001-01</span></div><a href="contato.html">Contato</a><a href="termos.html">Termos de serviço</a><a href="politica-de-privacidade.html">Política de privacidade</a><a href="#topo">Início <i class="vtarrow a-90" aria-hidden="true"></i></a></footer>
 <script>
 const dropdown=document.querySelector('header details');
 document.addEventListener('click',e=>{if(!dropdown.contains(e.target)) dropdown.open=false});
