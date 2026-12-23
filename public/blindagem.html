@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Blindagem Digital · Vitor Tyso</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(94%,980px);background:#fafaf8;color:#191919;font:16px/1.55 Arial}header,footer,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:18px 0;border-bottom:1px solid #ccc}header b{letter-spacing:-1px;font-size:21px}button,input{font:inherit;color:inherit}button,summary,label{cursor:pointer}button{background:none;border:1px solid #bbb;border-radius:30px;min-height:44px;padding:9px 16px;font-size:14px}button[aria-pressed=true],.dark{background:#171717;color:white;border-color:#171717}
+*{box-sizing:border-box}html{scroll-padding-top:82px}body{margin:auto;width:min(94%,980px);background:#fafaf8;color:#191919;font:16px/1.55 Arial}header,footer,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:18px 0;border-bottom:1px solid #ccc}header b{letter-spacing:-1px;font-size:21px}button,input{font:inherit;color:inherit}button,summary,label{cursor:pointer}button{background:none;border:1px solid #bbb;border-radius:30px;min-height:44px;padding:9px 16px;font-size:14px}button[aria-pressed=true],.dark{background:#171717;color:white;border-color:#171717}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:center;padding:44px 0}h1,h2,summary{font:normal 32px/1.08 Georgia;letter-spacing:-.04em}h1{font-size:clamp(52px,7vw,84px);margin:14px 0}small,.tag{font:bold 11px/1.4 Arial;letter-spacing:1.6px;text-transform:uppercase}svg{width:100%;display:block;border-radius:5px}.choose{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
 .bar{position:sticky;top:0;background:#fafaf8;padding:14px 0;z-index:1}progress{width:100%;height:7px;accent-color:#161616}details{border-top:1px solid #bbb}summary{list-style:none;justify-content:start;font-size:clamp(22px,3vw,31px);padding:22px 2px}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto}details[open] summary:after{content:'−'}article{max-width:670px;margin:auto;padding-bottom:30px}aside{padding:19px;background:#ecece8;border-left:3px solid #222}label{display:flex;padding:12px 0;align-items:flex-start;gap:10px}input[type=checkbox]{width:21px;height:21px;accent-color:black;flex:none}input[type=text]{display:block;background:none;border:none;border-bottom:1px solid #888;padding:12px 0;width:100%}.note,a{font-size:14px;color:#505050}a{display:inline-block;padding:10px 5px}footer{flex-wrap:wrap}summary small{width:34px}.paper{display:none}p{margin:12px 0}#status{font-size:14px}details{scroll-margin-top:88px}
 @media(max-width:700px){body{width:89%}.grid,.hero{display:block}.hero{padding:26px 0}svg{height:145px;background:#151515}.choose button{padding:9px 11px;font-size:13px}.grid{margin-top:15px}.bar{font-size:14px}header button{font-size:12px}article{padding:0 3px 24px}}
@@ -26,7 +26,7 @@ const all=()=>[...document.querySelectorAll('main input')];
 function update(){
  let list=all(),n=list.filter(e=>e.checked).length,m=list.length;
  $('meter').max=m;$('meter').value=n;$('count').textContent=n+' de '+m+' ações';$('pct').textContent=Math.round(n/m*100)+'%';$('dial').setAttribute('stroke-dasharray',195*n/m+' 200');
- document.querySelectorAll('details').forEach((el,i)=>el.querySelector('small').textContent=el.querySelector(':not(:checked)[type=checkbox]')?'0'+(i+1):'✓');
+ document.querySelectorAll('main details').forEach((el,i)=>el.querySelector('small').textContent=el.querySelector(':not(:checked)[type=checkbox]')?'0'+(i+1):'✓');
  $('finish').textContent=m===n?'Tudo revisado. Feche o manual e faça agora o que escolheu proteger.':'';
  save()
 }
@@ -48,4 +48,116 @@ function render(){
 }
 let opened=[];onbeforeprint=()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(e=>e.open=true)};onafterprint=()=>opened.forEach(e=>e.open=false);
 $('print').onclick=()=>window.print();$('reset').onclick=()=>{if(confirm('Apagar notas e marcações dos dois sistemas neste navegador?')){state=initial();render()}};render()
-</script></html>
+</script><style>
+#studio{border-top:1px solid #bbb;margin-top:32px;padding:30px 0}#studio h2{font-size:clamp(32px,5vw,52px);margin:12px 0}#studio h3{font:normal 24px Georgia;margin:16px 0 4px}#studio article{max-width:760px}#studio input:not([type=checkbox]),select,textarea{display:block;border:1px solid #aaa;border-radius:8px;background:transparent;width:100%;padding:12px;color:inherit;font:16px Arial;min-width:0}#studio label{display:block;font-size:14px}#studio label:has(input[type=checkbox]){display:flex;padding:7px 0}#studio button{margin:5px 4px 5px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));gap:6px 18px}.ink{background:#191919;color:white;padding:24px;border-radius:6px;margin:14px 0}.ink strong{font:normal 37px Georgia}.ink small{color:#ddd}#seven{max-width:280px;border:1px solid #aaa;border-radius:30px;padding:35px 15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:auto;background:#191919;color:white}#seven span{text-align:center;font-size:13px;overflow-wrap:anywhere}#seven b{display:block;background:#fff;color:#111;font:24px/48px Georgia;width:48px;border-radius:13px;margin:0 auto 5px}#wall{width:185px;max-width:100%;border-radius:19px;display:block;margin:auto;border:1px solid #999}#breath{border:1px solid #aaa;border-radius:50%;width:130px;height:130px;margin:26px auto;display:grid;place-items:center;font:24px Georgia}#breath.go{animation:breathe 5s ease-in-out 2}@keyframes breathe{50%{transform:scale(1.22);background:#444}}#track{height:2px;background:#777;margin:22px 0;position:relative}#track i{position:absolute;background:white;height:2px;transition:width .8s}#track i:after{content:'';position:absolute;width:10px;height:10px;right:0;top:-4px;background:white;border-radius:50%}#summaryPrint,.printVal{display:none}.measure{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:10px}.measure>*{min-width:0}#studio .measure label{padding:4px 0}nav{display:flex;gap:18px;overflow:auto}nav a{white-space:nowrap}#studio summary{font-size:clamp(21px,3vw,28px)}#studio summary small{color:#666}#studio a{color:inherit}
+@media(prefers-reduced-motion:reduce){#breath.go{animation:none}#track i{transition:none}}
+@media print{nav,#studio,.hero,#status,.bar,main,#notes,body>p,body>h2,#sources{display:none!important}#summaryPrint{display:block}#summaryPrint section{break-inside:avoid;border-top:1px solid #999;padding:9px 0}#summaryPrint p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0;font-size:11pt}#summaryPrint h2{font-size:20pt}#summaryPrint h3{font-size:13pt;margin:6px 0}body{width:100%}@page{margin:17mm}}
+</style>
+<section id="studio"><small>Desplugue / Ferramentas</small><h2>O que você quer <em>proteger?</em></h2><p>Comece pelo mapa. Escolha uma mudança para testar e volte em sete dias. Use as outras ferramentas quando precisar.</p><div id="tools"></div>
+<button id="planPrint" class="dark">Imprimir meu plano</button><button id="familyPrint">Imprimir acordo familiar</button><p class="note">O plano inclui suas notas. Confira os dados antes de compartilhar. No diálogo de impressão, você também pode salvar em PDF se o aparelho permitir.</p></section><div id="summaryPrint"></div>
+<script>
+(()=>{
+const studio=$('studio'),tools=$('tools'),doc=document,storeKey='vt-studio-2';
+doc.querySelector('footer').before(studio);
+let nav=doc.createElement('nav');nav.innerHTML='<a href="#main">8 etapas</a><a href="#studio">Ferramentas</a><a href="#posters">Papéis de parede</a><a href="#review">Revisão</a>';doc.querySelector('.hero').after(nav);
+let v={};try{v=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(v))}catch{$('status').textContent='Armazenamento indisponível. Imprima antes de sair.'}}
+function tool(id,title,body){let el=doc.createElement('details');el.id=id;el.innerHTML='<summary><small>'+String(tools.children.length+1).padStart(2,'0')+'</small>'+title+'</summary><article>'+body+'</article>';tools.append(el)}
+const field=(id,title,typ='text',limit=1440)=>'<label>'+title+'<input data-v id="'+id+'" type="'+typ+'" '+(typ==='number'?'min="0" max="'+limit+'" inputmode="numeric"':'maxlength="180"')+'></label>';
+const checks=(id,arr)=>arr.map((x,i)=>'<label><input type="checkbox" data-v id="'+id+i+'">'+x+'</label>').join('');
+const channels=[
+['Instagram','No perfil, abra o menu e procure Preferências de conteúdo. Use Não tenho interesse nas sugestões indesejadas. Se quiser recomeçar, procure Redefinir conteúdo sugerido e leia a confirmação. Isso muda recomendações em várias áreas.','https://about.fb.com/news/2024/11/introducing-recommendations-reset-instagram/'],
+['YouTube','Abra um vídeo e desligue Reprodução automática no player. Volte às inscrições e escolha um vídeo antes de começar.','https://support.google.com/youtube/answer/6327615?hl=pt-BR'],
+['WhatsApp','Na barra de filtros, use + para criar uma lista com conversas prioritárias. Abra um grupo dispensável, toque no nome e silencie por um período. Confira os avisos que precisam continuar chegando.','https://blog.whatsapp.com/focus-on-what-matters-with-custom-lists?lang=pt_BR'],
+['Facebook','Abra Menu › Feeds e procure Amigos ou Favoritos. No menu de uma publicação que não quer acompanhar, procure Deixar de seguir.','https://about.fb.com/br/news/2022/07/apresentando-as-abas-pagina-inicial-e-feeds-no-facebook/'],
+['Notícias e navegador','Na nova guia, procure o menu ao lado de Discover e desative as sugestões, se disponível. Salve duas fontes confiáveis nos favoritos e abra-as diretamente.'],
+['E-mail e trabalho','No Gmail, abra uma newsletter conhecida e procure Cancelar inscrição junto ao remetente. No computador, use as opções de pesquisa para filtrar boletins por remetente e aplicar um marcador. Preserve alertas profissionais essenciais.','https://support.google.com/mail/answer/15433283?hl=pt-BR'],
+['Compras','Desligue avisos promocionais nas preferências do app e preserve entregas e segurança. Mova itens desejados para uma lista e revise amanhã.'],
+['Jogos','Retire os atalhos e defina uma hora de término antes de jogar. Configure um limite na etapa Proteção.'],
+['Checagem por impulso','Antes de desbloquear, diga o que veio fazer. Se não houver resposta, use a pausa guiada.']
+];
+tool('mapa','Mapa das distrações','<p>O que costuma ocupar o lugar de uma escolha sua?</p>'+field('goal','Quero proteger…')+'<div class="cols">'+checks('ch',channels.map(x=>x[0]))+'</div><aside id="advice"></aside>');
+tool('tempo','Tempo que pode voltar para você','<p>Use a média diária do aparelho. Informe tudo em minutos. Duas horas e meia equivalem a 150 minutos.</p><div class="cols">'+field('usage','Tela diária (min)','number')+field('back','Quero recuperar (min/dia)','number')+field('age','Idade em anos (opcional)','number',120)+'</div><div class="ink"><div id="projection"></div><div id="track"><i></i></div><small>Parcela do tempo de tela que deseja liberar</small></div><p>Projeção com 365 dias por ano e 16 horas acordado por dia. Depende de manter a mudança diariamente.</p>');
+tool('feeds','Escolha o que chega até você','<p>Suas escolhas no mapa aparecem primeiro. Os menus podem variar. Ajuste um aplicativo de cada vez.</p><div id="channelList"></div>');
+tool('pause','Barreiras ao uso automático','<p>Escolha a menor mudança que funciona para você. Marque o que deseja testar.</p>'+checks('fr',['Retirar os números de avisos dos ícones.','Tirar o app da primeira tela.','Testar dez minutos em escala de cinza.','Antes de abrir, respirar e dizer o que vim fazer.','Usar a rede social somente no navegador por um dia.','Reservar horários para avisos não urgentes.','Usar redes sociais somente no computador.','Deixar à vista apenas os apps utilitários.'])+field('windows','Horários de consulta, por exemplo 10h, 14h e 18h')+'<p>Não altere proteções de senha ou acesso. Mantenha um canal para urgências.</p>');
+const rooms=['Quarto','Mesa de refeições','Banheiro','Sala','Trabalho','Carro','Oração ou silêncio'],rules=['Carregar longe da cama.','Guardar durante a refeição.','Entrar sem o celular.','Escolher uma hora sem telas.','Deixar fora do campo de visão durante o foco.','Ajustar o trajeto antes de sair. Não manusear ao dirigir.','Silenciar distrações durante esse momento.'];
+tool('home','Acordo de blindagem familiar','<p>Escolham juntos os ambientes. Marquem os acordos e adaptem as regras. Preservem os contatos de emergência.</p>'+rooms.map((x,i)=>checks('room'+i,[x])+field('rule'+i,'Regra para '+x.toLowerCase())).join('')+field('exceptions','Exceções e como avisar em caso de urgência')+field('date','Quando vamos rever o acordo?','date')+'<button id="agreement">Imprimir acordo para assinar</button>');
+tool('island','O desafio dos sete aplicativos','<p>Se amanhã você só pudesse deixar sete atalhos à vista, quais escolheria? Escreva os nomes e monte essa tela no celular por um dia. Mantenha o acesso a recursos essenciais, mesmo que ultrapasse sete.</p><div class="cols"><div>'+Array.from({length:7},(_,i)=>field('app'+i,'Atalho '+(i+1))).join('')+'</div><div><div id="seven"></div><p>Arraste os ícones para a primeira tela e mova os demais para outra página. Não é necessário desinstalar nada.</p></div></div>');
+const phrases=['Para que você me desbloqueou?','Essa escolha é sua?','O que você veio fazer aqui?','Sua vida está acontecendo fora desta tela.','Quem controla sua atenção controla sua vida.','O novo luxo é ficar offline.'];
+tool('posters','Papéis de parede','<div class="cols"><div><label>Mensagem<select id="phrase" data-v>'+phrases.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></label>'+field('quote','Ou escreva sua frase (até 70 caracteres)')+'<label>Estilo<select id="styleWall" data-v><option>Meia-noite</option><option>Papel</option><option>Horizonte</option></select></label><button class="dark" id="png">Baixar PNG</button><p>Salve a imagem e defina como fundo da tela bloqueada. Se abrir em outra aba, mantenha o dedo sobre a imagem para salvar.</p></div><canvas id="wall" width="1290" height="2796"></canvas></div>');
+$('quote').maxLength=70;
+tool('sprint','Pausa e Focus Sprint','<p>Ao perceber que entrou no automático, pare por dez segundos. Respire naturalmente enquanto o círculo se move.</p><div class="ink"><div id="breath">Pausa</div></div><button id="rest">Fazer a pausa</button>'+field('intent','O que eu pretendia fazer?')+field('trigger','O que capturou minha atenção?')+field('action','Qual é o próximo passo que escolho agora?')+'<label>Duração<select id="duration" data-v><option>5</option><option>10</option><option selected>20</option><option>25</option></select> minutos</label><button class="dark" id="go">Iniciar foco</button><button id="stop">Encerrar</button><p id="timer" role="status"></p><p class="note">O contador é visual. Mantenha a página aberta ou use o alarme do aparelho. O manual não bloqueia outros apps.</p>');
+const metrics=['Tela (min)','Desbloqueios ou ativações','Notificações','Redes (min)','Projeto (min)'];
+tool('review','Seu antes e depois','<p>Após sete dias, compare dois dias semelhantes. Use a mesma medida nas duas colunas. Deixe em branco o que seu aparelho não informar.</p><div class="measure"><b>Indicador</b><b>Antes</b><b>Depois</b>'+metrics.map((m,i)=>'<span>'+m+'</span>'+['a','b'].map(j=>'<label><input data-v type="number" inputmode="numeric" min="0" max="'+([1,2].includes(i)?99999:1440)+'" aria-label="'+m+(j==='a'?' antes':' depois')+'" id="'+j+i+'"></label>').join('')).join('')+'</div><aside id="change"></aside>');
+const fields=[...studio.querySelectorAll('[data-v]')],ischeck=f=>f.type==='checkbox',str=id=>$(id).value.trim(),say=(id,t)=>$(id).textContent=t;
+function wall(){
+ const c=$('wall'),ctx=c.getContext('2d'),w=c.width,h=c.height,theme=$('styleWall').selectedIndex;
+ ctx.fillStyle=['#090909','#f2eee5','#18212a'][theme];ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle=ctx.fillStyle=theme===1?'#161616':'#f4f4f2';
+ ctx.lineWidth=2;ctx.globalAlpha=.64;
+ for(let i=0;i<46;i++){
+ ctx.beginPath();ctx.moveTo(0,1900+i*11);
+ ctx.bezierCurveTo(450,theme===2?1300+i*7:2350-i*11,840,theme===1?2550-i*8:1500+i*6,w,2040+i*5);ctx.stroke()}
+ ctx.globalAlpha=1;ctx.textAlign='center';
+ const msg=str('quote')||phrases[+$('phrase').value];
+ let lines=[],size=104;
+ do{ctx.font='italic '+size+'px Georgia,serif';lines=[''];for(let word of msg.split(/\s+/)){let j=lines.length-1,txt=(lines[j]+' '+word).trim();if(ctx.measureText(txt).width>1050&&lines[j])lines.push(word);else lines[j]=txt}
+ if(lines.length<=4&&lines.every(l=>ctx.measureText(l).width<=1060))break;size-=4}while(size>8);
+ lines.forEach((line,i)=>ctx.fillText(line,645,1260+(i-(lines.length-1)/2)*size*1.15,1060));ctx.font='bold 26px Arial';ctx.fillText('V I T O R    T Y S O',645,1630)
+}
+$('png').onclick=()=>{wall();let a=doc.createElement('a');a.href=$('wall').toDataURL();a.download='Vitor-Tyso-'+(1+ +$('phrase').value)+'.png';a.click()};
+const num=id=>str(id)&&$(id).validity.valid?Number(str(id)):null,fmt=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
+function recalc(){
+ let u=num('usage'),m=num('back'),age=num('age'),ok=u>0&&m!==null&&m<=u;
+ say('projection',ok?fmt(7*m/60)+' h por semana · '+fmt(30*m/60)+' h por mês de 30 dias · '+fmt(365*m/60)+' h por ano. Em dez anos'+(age?' (aos '+(age+10)+' anos)':'')+', isso equivale a '+fmt(3650*m/960)+' dias de 16 horas.':'Informe o uso diário de 1 a 1.440 minutos e uma meta entre zero e esse total.');
+ $('track').firstElementChild.style.width=(ok?100*m/u:0)+'%';
+ let changes=[];metrics.forEach((t,i)=>{let a=num('a'+i),b=num('b'+i);if(a!==null&&b!==null)changes.push(t+' de '+a+' para '+b+' ('+(b>a?'+':'')+(b-a)+')')});say('change',changes.join(' · ')||'Preencha uma linha completa para comparar.');
+}
+function priorities(){
+ const list=channels.map((c,i)=>[...c,!!v['ch'+i]]).sort((a,b)=>Number(b[3])-Number(a[3]));
+ let picks=list.filter(c=>c[3]);say('advice',picks.length?'Comece por '+picks[0][0]+'. '+picks[0][1]+' Veja as demais prioridades em “Escolha o que chega até você”.':'Escolha uma distração para receber uma ação prática.');
+ $('channelList').replaceChildren();list.forEach(([n,t,url,p])=>{let el=doc.createElement('div');el.innerHTML='<h3>'+(p?'• ':'')+n+'</h3><p>'+t+'</p>'+(url?'<a href="'+url+'" target="_blank" rel="noreferrer">Consultar guia oficial</a>':'');$('channelList').append(el)})
+}
+function apps(){
+ $('seven').replaceChildren();for(let i=0;i<7;i++){let s=doc.createElement('span'),b=doc.createElement('b'),t=str('app'+i);b.textContent=Array.from(t)[0]||i+1;s.append(b,t||'Livre');$('seven').append(s)}
+}
+fields.forEach(f=>{
+ let k=f.id;if(k.startsWith('rule'))f.value=rules[+k.slice(-1)];if(k.startsWith('app'))f.maxLength=22;
+ if(k in v){if(ischeck(f))f.checked=v[k];else f.value=v[k]}
+ f.oninput=()=>{v[k]=ischeck(f)?f.checked:f.value;persist();recalc();if(k.startsWith('ch'))priorities();if(k.startsWith('app'))apps();if(['phrase','quote','styleWall'].includes(k))wall()}
+});
+wall();recalc();apps();priorities();
+let task,end;
+function run(seconds,rest){
+ clearInterval(task);end=Date.now()+1000*seconds;
+ $('breath').classList.toggle('go',rest);
+ function tick(){let n=Math.max(0,Math.ceil((end-Date.now())/1000));say('breath',Math.floor(n/60)+':'+String(n%60).padStart(2,'0'));if(!n){clearInterval(task);$('breath').classList.remove('go');say('timer',rest?'Escolha seu próximo passo.':'Tempo concluído. Registre onde parou.');say('breath','Fim')}}
+ say('timer',rest?'Respire no seu ritmo.':'Foco em andamento.');task=setInterval(tick,500);tick()
+}
+$('rest').onclick=()=>run(10,true);$('go').onclick=()=>run(60*Number(str('duration')),false);$('stop').onclick=()=>{clearInterval(task);$('breath').classList.remove('go');say('breath','Pausa');say('timer','Contador encerrado.')};
+function jump(){let el=$(location.hash.slice(1));if(el?.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}}
+addEventListener('hashchange',jump);nav.onclick=()=>setTimeout(jump,0);jump();
+let family=false;
+function paper(){
+ const out=$('summaryPrint');out.replaceChildren();
+ function section(t,arr){let sec=doc.createElement('section'),h=doc.createElement('h3');h.textContent=t;sec.append(h);arr.filter(Boolean).forEach(x=>{let p=doc.createElement('p');p.textContent=x;sec.append(p)});out.append(sec)}
+ let h=doc.createElement('h2');h.textContent=family?'Nosso acordo familiar':'Minha blindagem digital';out.append(h);
+ if(!family){
+ section($('profile').textContent+' · '+$('count').textContent,[str('goal')&&'Quero proteger '+str('goal'),$('projection').textContent,$('change').textContent]);
+ doc.querySelectorAll('main details').forEach(el=>section(el.querySelector('summary').textContent,[...el.querySelectorAll('article p,aside,label')].map(e=>(e.tagName==='LABEL'?(e.querySelector('input').checked?'[x] ':'[ ] '):'')+e.textContent)));
+ section('Minhas prioridades',[...$('channelList').children].filter(e=>e.firstElementChild.textContent.startsWith('•')).map(e=>e.firstElementChild.textContent+' — '+e.querySelector('p').textContent));
+ section('Barreiras e horários',[...[...$('pause').querySelectorAll('input:checked')].map(e=>e.parentElement.textContent),str('windows')]);
+ section('Minha tela',[Array.from({length:7},(_,i)=>str('app'+i)).filter(Boolean).join(' • '),str('quote')||phrases[+str('phrase')]]);
+ section('Pausa e foco',['intent','trigger','action'].map(k=>$(k).parentElement.textContent+' '+str(k)));
+ section('Minha revisão',[...$('notes').querySelectorAll('input')].map(f=>f.getAttribute('aria-label')+' — '+(f.value||'_____________________')));
+ }
+ let selected=rooms.map((r,i)=>$('room'+i+'0').checked?r+' — '+str('rule'+i):'').filter(Boolean);
+ if(family||selected.length)section('Ambientes protegidos',[...selected,'Exceções — '+str('exceptions'),'Revisão — '+str('date'),'Assinaturas ________________________________________','__________________________________________________']);
+}
+onbeforeprint=paper;onafterprint=()=>family=false;
+function printPlan(f){if(f&&!rooms.some((r,i)=>$('room'+i+'0').checked)){alert('Marque pelo menos um ambiente para montar o acordo.');$('home').open=true;$('home').scrollIntoView();return}family=f;paper();window.print()}
+$('print').onclick=$('planPrint').onclick=()=>printPlan(false);$('familyPrint').onclick=$('agreement').onclick=()=>printPlan(true);
+$('reset').onclick=()=>{if(confirm('Apagar todas as notas, escolhas e marcações deste manual neste navegador?')){try{localStorage.removeItem(storeKey);localStorage.removeItem(key)}catch{}location.reload()}};
+})();
+</script>
+</html>
