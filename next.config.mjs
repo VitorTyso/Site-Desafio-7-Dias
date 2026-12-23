@@ -4,6 +4,8 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: '/loja', destination: '/vt21/loja.html' },
+        { source: '/papeis', destination: '/vt21/papeis.html' },
         { source: '/termos', destination: '/vt21/termos.html' },
         { source: '/termos.html', destination: '/vt21/termos.html' },
         { source: '/politica-de-privacidade', destination: '/vt21/politica-de-privacidade.html' },
