@@ -20,6 +20,7 @@ const nextConfig = {
         { source: '/d7d', destination: '/vt21/d7d.html' },
         { source: '/desplugue.css', destination: '/vt21/desplugue.css' },
         { source: '/desplugue.html', destination: '/vt21/desplugue.html' },
+        { source: '/desplugue-dark', destination: '/vt21/desplugue.html' },
         { source: '/desplugue', destination: '/vt21/desplugue.html' },
         { source: '/desplugue.js', destination: '/vt21/desplugue.js' },
         { source: '/diagnostic.js', destination: '/vt21/diagnostic.js' },
